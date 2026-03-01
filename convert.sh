@@ -200,6 +200,7 @@ case "$CONVERTER" in
         STYLE=${STYLE:-formal}
         MODEL=${MODEL:-local}
         OUTPUT_SUFFIX=${OUTPUT_SUFFIX:-_${STYLE}}
+        KEEP_ORIGINAL=${KEEP_ORIGINAL:-false}
 
         echo -e "${GREEN}Restyling text with llama.cpp...${NC}"
         echo "Input:  $INPUT_DIR"
@@ -223,6 +224,7 @@ case "$CONVERTER" in
             -e STYLE="$STYLE" \
             -e MODEL="$MODEL" \
             -e OUTPUT_SUFFIX="$OUTPUT_SUFFIX" \
+            -e KEEP_ORIGINAL="$KEEP_ORIGINAL" \
             text-restyle
         ;;
 

@@ -99,10 +99,54 @@ MODEL=tinyllama STYLE=simple ./run.sh
 OUTPUT_SUFFIX=_revised STYLE=formal ./run.sh
 ```
 
+### Keep Original Text
+
+Include the original text before the transformation for easy comparison and extraction:
+
+```bash
+# Include original text with clear delimiters
+KEEP_ORIGINAL=true ./run.sh
+```
+
+Output format with `KEEP_ORIGINAL=true`:
+```
+# ORIGINAL TEXT
+# ============================================================
+
+hey there! just wanted to let u know that...
+
+# TRANSFORMED TEXT (FORMAL)
+# ============================================================
+
+Dear [Recipient's Name],
+
+I hope this message finds you well...
+
+# END
+# ============================================================
+```
+
+This format makes it easy to:
+- Compare original vs transformed text side-by-side
+- Extract sections programmatically using the delimiter markers
+- Review changes before using the transformed version
+
+```bash
+# Extract only the transformed text
+sed -n '/^# TRANSFORMED TEXT/,/^# END/p' output_formal.txt | sed '1,2d;$d' | sed '/^# =/d'
+
+# Extract only the original text
+sed -n '/^# ORIGINAL TEXT/,/^# TRANSFORMED TEXT/p' output_formal.txt | sed '1,2d;$d' | sed '/^# =/d'
+
+# Or use grep with context
+grep -A 100 "^# TRANSFORMED TEXT" output_formal.txt | grep -B 100 "^# END" | grep -v "^#"
+```
+
 ### Combine Options
 
 ```bash
-STYLE=diplomatic MODEL=llama3-8b OUTPUT_SUFFIX=_final ./run.sh
+# Use all options together
+STYLE=diplomatic MODEL=llama3-8b OUTPUT_SUFFIX=_final KEEP_ORIGINAL=true ./run.sh
 ```
 
 ## Supported File Types

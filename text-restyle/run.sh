@@ -10,6 +10,10 @@ MODEL=${MODEL:-local}
 # Output suffix (default: _<style>)
 OUTPUT_SUFFIX=${OUTPUT_SUFFIX:-_${STYLE}}
 
+# Keep original text in output (default: false)
+# Set to true/1/yes to include original text before transformation with clear delimiters
+KEEP_ORIGINAL=${KEEP_ORIGINAL:-false}
+
 # Get the parent directory (ffmpeg-normalizer root)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PARENT_DIR="$(dirname "$SCRIPT_DIR")"
@@ -21,4 +25,5 @@ podman run --rm \
     -e STYLE="$STYLE" \
     -e MODEL=$MODEL \
     -e OUTPUT_SUFFIX="$OUTPUT_SUFFIX" \
+    -e KEEP_ORIGINAL="$KEEP_ORIGINAL" \
     text-restyle

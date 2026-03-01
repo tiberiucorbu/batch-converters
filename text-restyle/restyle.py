@@ -143,11 +143,13 @@ def main():
     model_name = os.environ.get('MODEL', 'local')
     style = os.environ.get('STYLE', 'formal')
     output_suffix = os.environ.get('OUTPUT_SUFFIX', f'_{style}')
+    keep_original = os.environ.get('KEEP_ORIGINAL', 'false').lower() in ('true', '1', 'yes')
 
     print(f"Llama.cpp Text Restyling")
     print(f"Model: {model_name}")
     print(f"Style: {style}")
     print(f"Output suffix: {output_suffix}")
+    print(f"Keep original: {keep_original}")
     print()
 
     # Download/load model
@@ -236,9 +238,28 @@ def main():
             output_name = f"{base_name}{output_suffix}{extension}"
             output_path = Path('/out') / output_name
 
+            # Prepare output content
+            if keep_original:
+                # Format with clear delimiters for easy extraction
+                output_content = f"""# ORIGINAL TEXT
+# ============================================================
+
+{original_text}
+
+# TRANSFORMED TEXT ({style.upper()})
+# ============================================================
+
+{restyled_text}
+
+# END
+# ============================================================
+"""
+            else:
+                output_content = restyled_text
+
             # Save output
             with open(output_path, 'w', encoding='utf-8') as f:
-                f.write(restyled_text)
+                f.write(output_content)
 
             file_end = time.time()
             file_time = file_end - file_start

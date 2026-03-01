@@ -197,7 +197,10 @@ cd text-restyle
 STYLE=formal ./run.sh
 
 # Use different models
-OLLAMA_MODEL=mistral STYLE=business ./run.sh
+MODEL=mistral-7b STYLE=business ./run.sh
+
+# Keep original text in output for comparison
+KEEP_ORIGINAL=true STYLE=formal ./run.sh
 
 # Custom prompts
 STYLE="Rewrite this to be more empathetic" ./run.sh
@@ -206,6 +209,8 @@ STYLE="Rewrite this to be more empathetic" ./run.sh
 ### Output:
 
 Files are saved to `~/out/` with style suffix (e.g., `document_formal.txt`)
+
+Use `KEEP_ORIGINAL=true` to include the original text before the transformation with clear delimiters for easy extraction
 
 See `text-restyle/README.md` for detailed examples and options.
 
