@@ -1,0 +1,60 @@
+# Models directory (large GGUF files)
+models/
+*.gguf
+
+# Output directories
+output/
+out/
+
+# Claude Code
+.claude/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*_original
+*.bak
+
+# Build artifacts
+*.o
+*.exe
+*.dll
+
+# Podman/Docker volumes data (if mounted locally)
+*-data/
+
+# Test files
+test-input/
+test-output/
+test_*.py
+test*.sh
+**/test.txt
+**/test_*.py
+**/test*.sh
+**/quick-test.sh
